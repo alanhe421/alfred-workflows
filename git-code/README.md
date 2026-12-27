@@ -20,6 +20,8 @@ brew install node
 
 ### CNB 配置与使用
 
+CNB 搜索结果使用随工作流分发的 [CNB 官方图标](https://cnb.cool/images/favicon.png)。
+
 在 Alfred 的工作流环境变量中，将任一 `base_url_N`（例如 `base_url_1`）设为 `https://cnb.cool/` 或 `https://cnb.cool`，在同编号的 `access_token_N` 中填写个人访问令牌。仅使用 CNB 时只需这一组。与工蜂混用时各用一个编号，可选的 `score_N` 越大，该来源排序越靠前。
 
 令牌需要 `account-engage:r`，使用范围须覆盖希望搜索的私有仓库。搜索覆盖当前账号以 Guest 或更高角色参与、且令牌可访问的仓库，跨组织搜索，默认显示每个来源的前 20 条，可用 `per_page` 调整。结果过多时可补全仓库名。
@@ -30,7 +32,7 @@ brew install node
 
 
 
-[![](https://img.shields.io/badge/version-v1.22-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.22-green?style=for-the-badge)
+[![](https://img.shields.io/badge/version-v1.23-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.23-green?style=for-the-badge)
 [![](https://img.shields.io/badge/download-click-blue?style=for-the-badge)](https://github.com/alanhe421/alfred-workflows/raw/master/git-code/Git%20Code.alfredworkflow)
 
 

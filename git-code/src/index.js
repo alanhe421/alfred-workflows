@@ -38,7 +38,7 @@ async function searchProjects(token, baseUrl, score, index) {
       if (url.origin !== 'https://cnb.cool' || url.pathname !== '/') {
         throw new Error('Invalid CNB URL');
       }
-      await searchCnb(token, score, index);
+      await searchCnb(token, score);
       return;
     }
     const instance = http.createHttpClient(baseUrl);
@@ -113,7 +113,7 @@ async function searchProjects(token, baseUrl, score, index) {
   }
 }
 
-async function searchCnb(token, score, index) {
+async function searchCnb(token, score) {
   const client = http.createHttpClient('https://api.cnb.cool');
   const { data } = await client.get('/user/repos', {
     headers: { Authorization: `Bearer ${token}` },
@@ -132,7 +132,7 @@ async function searchCnb(token, score, index) {
         subtitle: ['CNB', repo.description].filter(Boolean).join(' · '),
         autocomplete: repo.path,
         arg: url.href,
-        icon: { path: `icon/icon-theme${(index % 4) + 1}.png` },
+        icon: { path: 'icon/cnb.png' },
         mods: {
           cmd: { valid: false, subtitle: 'Use Ctrl to copy the HTTPS clone URL' },
           alt: { valid: false, subtitle: 'Press Return to open the CNB repository' }
