@@ -1288,7 +1288,7 @@ example:{{title}},{{state}},{{description}}</string>
 		<string>base_url_3</string>
 	</array>
 	<key>version</key>
-	<string>1.23</string>
+	<string>1.24</string>
 	<key>webaddress</key>
 	<string>https://github.com/alanhg/alfred-workflows/tree/master/git-code</string>
 </dict>

@@ -6,6 +6,7 @@ const { utils, http } = require('@stacker/alfred-utils');
 const { Workflow } = require('@stacker/alfred-utils/dist/workflow');
 const [, , query] = process.argv;
 const wf = new Workflow();
+const cnbIcon = 'icon/cnb.png';
 (async function () {
   const sources = Object.keys(process.env)
     .filter(key => /^base_url_[1-9]\d*$/.test(key))
@@ -29,12 +30,14 @@ const wf = new Workflow();
 
 async function searchProjects(token, baseUrl, score, index) {
   let label = `Source ${index}`;
+  let isCnb = false;
   try {
     const url = new URL(baseUrl);
+    isCnb = url.hostname === 'cnb.cool';
     if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password ||
         url.search || url.hash) throw new Error('Invalid service URL');
     label = url.host;
-    if (url.hostname === 'cnb.cool') {
+    if (isCnb) {
       if (url.origin !== 'https://cnb.cool' || url.pathname !== '/') {
         throw new Error('Invalid CNB URL');
       }
@@ -102,7 +105,7 @@ async function searchProjects(token, baseUrl, score, index) {
     wf.addWorkflowItem({
       item: utils.buildItem({
         icon: {
-          path: 'icon/icon-error.png'
+          path: isCnb ? cnbIcon : 'icon/icon-error.png'
         },
         title: label,
         valid: false,
@@ -132,7 +135,7 @@ async function searchCnb(token, score) {
         subtitle: ['CNB', repo.description].filter(Boolean).join(' · '),
         autocomplete: repo.path,
         arg: url.href,
-        icon: { path: 'icon/cnb.png' },
+        icon: { path: cnbIcon },
         mods: {
           cmd: { valid: false, subtitle: 'Use Ctrl to copy the HTTPS clone URL' },
           alt: { valid: false, subtitle: 'Press Return to open the CNB repository' }
