@@ -102,6 +102,7 @@ async function searchProjects(token, baseUrl, score, index) {
       score
     });
   } catch (e) {
+    const details = isCnb && e.response?.status === 403 ? cnbForbiddenDetails(e.response.data) : {};
     wf.addWorkflowItem({
       item: utils.buildItem({
         icon: {
@@ -109,11 +110,37 @@ async function searchProjects(token, baseUrl, score, index) {
         },
         title: label,
         valid: false,
-        subtitle: e.response ? `Search failed (HTTP ${e.response.status})` : 'Check the service URL and connection'
+        subtitle: e.response ? `Search failed (HTTP ${e.response.status})` : 'Check the service URL and connection',
+        ...details
       }),
-      score
+      score: details.valid ? -Infinity : score
     });
   }
+}
+
+function cnbForbiddenDetails(data) {
+  const message = data?.errmsg;
+  if (typeof message !== 'string' || message.length > 1024) return {};
+  if (/^IP (?:address )?not allowed\.?$/i.test(message)) {
+    return { subtitle: '访问被拒绝（403），当前 IP 不在允许范围内' };
+  }
+  if (data.errcode !== 10023 && data.errcode !== '10023') return {};
+  const match = /(?:^|[.]\s+)Missing required scopes:\s*([^\r\n]+?)\.?$/i.exec(message);
+  if (!match) return {};
+
+  const scopes = [...new Set(match[1].trim().split(/[,\s]+/))];
+  if (!scopes.every(scope => /^[a-z][a-z0-9-]{0,63}:(?:r|rw|w)$/.test(scope))) return {};
+  const list = scopes.join('、');
+  const summary = scopes.length > 2 || (scopes.length > 1 && list.length > 24)
+    ? `${scopes[0]} 等 ${scopes.length} 项` : `${list} `;
+  const explanation = `权限不足（403），缺少 ${list}`;
+  return {
+    subtitle: `缺少 ${summary}权限 · 回车打开令牌设置`,
+    text: { largetype: explanation, copy: explanation },
+    valid: true,
+    arg: 'https://cnb.cool/profile/token',
+    mods: { cmd: { valid: false }, alt: { valid: false }, ctrl: { valid: false } }
+  };
 }
 
 async function searchCnb(token, score) {
