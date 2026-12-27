@@ -7,52 +7,44 @@ const { Workflow } = require('@stacker/alfred-utils/dist/workflow');
 const [, , query] = process.argv;
 const wf = new Workflow();
 (async function () {
-  if (!process.env.access_token_1 || !process.env.base_url_1) {
-    utils.printScriptFilter({
-      items: [
-        utils.buildItem({
-          title: 'token or url missing',
-          subtitle: 'You need to setup at least one git - environment variable'
-        })
-      ]
-    });
+  const sources = Object.keys(process.env)
+    .filter(key => /^base_url_[1-9]\d*$/.test(key))
+    .map(key => Number(key.slice('base_url_'.length)))
+    .filter(index => process.env[`base_url_${index}`] && process.env[`access_token_${index}`])
+    .sort((a, b) => a - b);
+
+  if (!sources.length) {
+    utils.printScriptFilter({ items: [utils.buildItem({
+      title: 'Token or URL missing',
+      subtitle: 'Configure base_url_N and access_token_N with the same number'
+    })] });
     return;
   }
-
-  const gitPromises = [];
-  let index = 1;
-
-  function indexStr(prefix) {
-    return `${prefix}_${String(index)}`;
-  }
-
-  while (
-    process.env[indexStr('access_token')] &&
-    process.env[indexStr('base_url')]
-  ) {
-    gitPromises.push(
-      searchProjects(
-        process.env[indexStr('access_token')],
-        process.env[indexStr('base_url')],
-        process.env[indexStr('score')],
-        index
-      )
-    );
-    index += 1;
-  }
-
-  await Promise.all(gitPromises);
-
+  await Promise.all(sources.map(index => searchProjects(
+    process.env[`access_token_${index}`], process.env[`base_url_${index}`].trim(),
+    process.env[`score_${index}`], index
+  )));
   wf.run();
 })();
 
 async function searchProjects(token, baseUrl, score, index) {
-  if (!token || !baseUrl) {
-    return;
-  }
+  let label = `Source ${index}`;
   try {
+    const url = new URL(baseUrl);
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password ||
+        url.search || url.hash) throw new Error('Invalid service URL');
+    label = url.host;
+    if (url.hostname === 'cnb.cool') {
+      if (url.origin !== 'https://cnb.cool' || url.pathname !== '/') {
+        throw new Error('Invalid CNB URL');
+      }
+      await searchCnb(token, score, index);
+      return;
+    }
     const instance = http.createHttpClient(baseUrl);
     const res = await instance.get('/api/v3/projects', {
+      timeout: 5000,
+      maxRedirects: 0,
       params: {
         private_token: token,
         page: 1,
@@ -112,10 +104,40 @@ async function searchProjects(token, baseUrl, score, index) {
         icon: {
           path: 'icon/icon-error.png'
         },
-        title: baseUrl,
-        subtitle: 'something wrong:' + e
+        title: label,
+        valid: false,
+        subtitle: e.response ? `Search failed (HTTP ${e.response.status})` : 'Check the service URL and connection'
       }),
       score
+    });
+  }
+}
+
+async function searchCnb(token, score, index) {
+  const client = http.createHttpClient('https://api.cnb.cool');
+  const { data } = await client.get('/user/repos', {
+    headers: { Authorization: `Bearer ${token}` },
+    params: { search: query?.trim() || '', role: 'Guest', page: 1, page_size: process.env.per_page || 20 },
+    timeout: 5000,
+    maxRedirects: 0
+  });
+  for (const repo of data) {
+    const url = new URL(repo.web_url);
+    if (url.origin !== 'https://cnb.cool' || url.username || url.password) continue;
+    wf.addWorkflowItem({
+      score,
+      item: {
+        uid: `cnb:${repo.path}`,
+        title: repo.path,
+        subtitle: ['CNB', repo.description].filter(Boolean).join(' · '),
+        autocomplete: repo.path,
+        arg: url.href,
+        icon: { path: `icon/icon-theme${(index % 4) + 1}.png` },
+        mods: {
+          cmd: { valid: false, subtitle: 'Use Ctrl to copy the HTTPS clone URL' },
+          alt: { valid: false, subtitle: 'Press Return to open the CNB repository' }
+        }
+      }
     });
   }
 }
