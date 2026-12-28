@@ -20,10 +20,6 @@ After `to`, type a currency code or an English country or region name. For examp
 
 *Preview of the first six results. Your Alfred theme and number of visible rows may differ.*
 
-## Upgrading from the trial
-
-Quick Currency 0.1.5 uses the bundle ID `cn.alanhe.quickcurrency`. Alfred treats earlier trials as separate workflows. Before importing, disable the previous trial by **Alan He** in Alfred Preferences → Workflows to avoid duplicate results. Versions 0.1.0–0.1.2 were named **Currency Converter** and versions 0.1.3–0.1.4 were named **Quick Currency**. Leave other authors’ workflows unchanged.
-
 ## Rates and privacy
 
 Quick Currency fetches [ECB reference rates via Frankfurter](https://api.frankfurter.dev/v2/rates?base=EUR&providers=ECB). Every request uses the same URL. Amounts, queries and currency selections stay on your Mac. The date on each row is the rate publication date. On weekends and holidays you may see the previous business day.
