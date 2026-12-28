@@ -1,3 +1,21 @@
+Type `1000CNY` in Alfred to browse all other currencies. Add `to` and start typing a currency code or an English country or region name to filter the results.
+
+• `1cny to s` shows SGD and SEK.
+• `1000usd to china` and `1000usd to cny` both convert to Chinese yuan.
+• `1000CNY to Japan` converts to Japanese yen.
+
+Use the arrow keys to select a result and press Return to copy the converted amount and target currency code, such as `1234.50 CNY` or `2500 JPY`. The copied amount omits thousands separators.
+
+Flags identify the target currencies. Rates come from the European Central Bank via Frankfurter. Each result shows the rate date.
+
+
+
+[![](https://img.shields.io/badge/version-v0.1.5-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.1.5-green?style=for-the-badge)
+[![](https://img.shields.io/badge/download-click-blue?style=for-the-badge)](https://github.com/alanhe421/alfred-workflows/raw/master/quick-currency/Quick%20Currency.alfredworkflow)
+
+
+
+
 # Quick Currency
 
 Type an amount and a currency code directly into Alfred. No keyword, API key or setup is needed.
