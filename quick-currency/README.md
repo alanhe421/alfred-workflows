@@ -38,7 +38,7 @@ Start with a digit. Use a period for decimals and optional commas for thousands.
 
 Ten Script Filters match the first digit without requiring a space and restore that digit exactly once. Ordinary numbers, arithmetic and unrelated input return no workflow items. The single-digit triggers are shorter than the [Gallery’s general recommendation](https://alfred.app/submit/) and may overlap with other workflows that match numbers.
 
-The [flag-icons](https://github.com/lipis/flag-icons/tree/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3) images are bundled locally as rounded PNGs under the [MIT licence](src/flags/LICENSE). EUR uses the European Union flag.
+The [flag-icons](https://github.com/lipis/flag-icons/tree/800b69b1fdc022f14592d15ee4335d1db3b0f723/flags/4x3) images are bundled locally as rounded PNGs under the [MIT licence](https://github.com/lipis/flag-icons/blob/800b69b1fdc022f14592d15ee4335d1db3b0f723/LICENSE). EUR uses the European Union flag.
 
 ## Build and verify
 
