@@ -18,13 +18,17 @@
 
 
 
-[![](https://img.shields.io/badge/version-v1.13-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.13-green?style=for-the-badge)
+[![](https://img.shields.io/badge/version-v1.14-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.14-green?style=for-the-badge)
 [![](https://img.shields.io/badge/download-click-blue?style=for-the-badge)](https://github.com/alanhe421/alfred-workflows/raw/master/appid/AppID.alfredworkflow)
 
 
 
 
 <!-- more -->
+## Build
+
+On macOS with Node.js and npm installed, run `./appid/build.sh` from the repository root. It stages the workflow files and locked production dependencies in a temporary directory and replaces `appid/AppID.alfredworkflow` after checking the ZIP.
+
 ## Screenshots
 ![](screenshots/screenshot1.png)
 ![](screenshots/screenshot2.png)
