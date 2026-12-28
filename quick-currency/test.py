@@ -20,11 +20,16 @@ rows = [dict(base='EUR', quote=code, date=today, rate=rate) for code, rate in qu
 
 with tempfile.TemporaryDirectory() as folder:
     work = Path(folder)
-    with zipfile.ZipFile(root / 'Currency Converter.alfredworkflow') as archive:
+    with zipfile.ZipFile(root / 'Quick Currency.alfredworkflow') as archive:
         assert archive.testzip() is None
-        assert sorted(archive.namelist()) == ['convert.rb', 'icon.png', 'info.plist', 'lookup.sh']
+        assets = ['convert.rb', 'icon.png', 'info.plist', 'lookup.sh', 'flags/LICENSE']
+        assets.extend('flags/' + code + '.png' for code in codes)
+        assert sorted(archive.namelist()) == sorted(assets)
+        assert all(archive.read(name) == (root / 'src' / name).read_bytes() for name in assets)
         archive.extractall(work)
     config = plistlib.loads((work / 'info.plist').read_bytes())
+    assert config['name'] == 'Quick Currency'
+    assert not config.get('userconfigurationconfig')
     assert config['bundleid'] == 'cn.alanhe.currencyconverter'
     entries = {o['config']['keyword']: o for o in config['objects'] if 'keyword' in o['config']}
     clip, = [o for o in config['objects'] if o['type'].endswith('clipboard')]
@@ -38,9 +43,9 @@ with tempfile.TemporaryDirectory() as folder:
         assert edge['destinationuid'] == clip['uid'] and edge['modifiers'] == 0
 
     cache = work / 'cache'
-    def run(query, targets=''):
+    def run(query):
         proc = subprocess.run(['/bin/bash', '-c', entries[query[0]]['config']['script'], '--', query[1:]],
-                              cwd=work, env={**os.environ, 'alfred_workflow_cache': str(cache), 'targets': targets},
+                              cwd=work, env={**os.environ, 'alfred_workflow_cache': str(cache)},
                               capture_output=True, text=True, check=True)
         return json.loads(proc.stdout)['items']
 
@@ -61,9 +66,19 @@ with tempfile.TemporaryDirectory() as folder:
             assert run(base + suffix) == run(base)
         assert run(base + ' to J') == run(base + ' to JPY')
         assert run(base + ' to ') == run(base)
-    listing = run('1000CNY')
-    assert [i['title'].split()[-1] for i in listing] == 'USD HKD JPY EUR GBP SGD'.split()
-    assert [i['title'].split()[-1] for i in run('1000 usd', 'JPY,XXX,GBP,JPY HKD')] == ['JPY','GBP','HKD']
+    cached = run('60000usd')
+    assert len(cached) == len(codes) - 1
+    assert all(item['subtitle'].endswith(' · Cached') for item in cached)
+    pinned = 'CNY USD HKD JPY EUR GBP SGD'.split()
+    order = pinned + [code for code in codes if code not in pinned]
+    for source in codes:
+        listing = run('1' + source)
+        targets = [code for code in order if code != source]
+        assert [item['title'].split()[-1] for item in listing] == targets
+        for item, target in zip(listing, targets):
+            assert item['icon']['path'] == 'flags/' + target + '.png'
+            assert item['valid'] and Decimal(item['arg']).is_finite()
+    assert [i['icon']['path'] for i in run('1cny to s')] == ['flags/SGD.png', 'flags/SEK.png']
     for source, target, raw, decimals in [('CNY','JPY','1000',0), ('USD','CNY','1000',2),
                                          ('GBP','EUR','0.004',2), ('HKD','GBP','1,234.56',2),
                                          ('CHF','KRW','0.5',0), ('SGD','ISK','1.5',0),
@@ -72,7 +87,20 @@ with tempfile.TemporaryDirectory() as folder:
         expected = Decimal(raw.replace(',','')) * Decimal(str(quotes[target])) / Decimal(str(quotes[source]))
         assert item['arg'] == format(expected.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP), 'f')
     assert [i['title'].split()[-1] for i in run('1000CNY to J')] == ['JPY']
-    assert len(run('1000CNY to CH')) == 1
+    assert [i['icon']['path'] for i in run('1000usd to ch')] == ['flags/CHF.png', 'flags/CNY.png']
+    assert run('1000usd to chi') == run('1000usd to CNY')
+    assert run('1000usd to china ') == run('1000usd to CNY')
+    assert run('1cny to united') == run('1cny to united ')
+    assert {i['title'].split()[-1] for i in run('1cny to united')} == {'USD', 'GBP'}
+    places = ('Australia|Brazil|Canada|Switzerland|China|Czech Republic|Denmark|Europe|UK|Hong Kong|'
+              'Hungary|Indonesia|Israel|India|Iceland|Japan|South Korea|Mexico|Malaysia|Norway|'
+              'New Zealand|Philippines|Poland|Romania|Sweden|Singapore|Thailand|Turkey|USA|South Africa').split('|')
+    assert len(places) == len(codes)
+    for place, code in zip(places, codes):
+        assert run('1usd to ' + place) == run('1usd to ' + code), place
+    for place, code in [('Germany','EUR'), ('France','EUR'), ('hong  kong','HKD'), ('United Kingdom','GBP'),
+                        ('South Ko','KRW'), ('sing','SGD'), ('swe','SEK'), ('Türkiye','TRY')]:
+        assert run('1usd to ' + place) == run('1usd to ' + code), place
     assert run('1USD to USD')[0]['arg'] == '1.00'
 
     # Force curl to fail locally via a closed proxy. Never touch system networking.
@@ -80,7 +108,7 @@ with tempfile.TemporaryDirectory() as folder:
     old = time.time() - 86400
     os.utime(rates, (old, old))
     with ThreadPoolExecutor(4) as pool:
-        assert all('离线缓存' in items[0]['subtitle'] for items in pool.map(run, ['10EUR to CHF']*4))
+        assert all(items[0]['subtitle'].endswith(' · Cached · Refresh failed') for items in pool.map(run, ['10EUR to CHF']*4))
     for bad in ['{}', 'invalid', '[]', json.dumps(rows[:-1]), json.dumps(rows + rows[:1]),
                 json.dumps([dict(row, rate=-1) for row in rows]),
                 json.dumps([dict(row, date='2099-01-01') for row in rows])]:
@@ -90,4 +118,6 @@ with tempfile.TemporaryDirectory() as folder:
     rates.unlink()
     item, = run('1 USD to JPY')
     assert not item['valid']
-print('Passed packaged entry points 0–9, input rejection, ordering, precision, cache/offline, validation and clipboard wiring.')
+    assert item['title'] == 'Exchange rates unavailable'
+    assert item['subtitle'] == 'Frankfurter / ECB · No cached rates. Try again later.'
+print('Passed packaged entry points 0–9, input rejection, 30 source lists, place names, flags, precision, cache/offline, validation and clipboard wiring.')

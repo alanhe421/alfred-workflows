@@ -146,7 +146,7 @@
 	<key>disabled</key>
 	<false/>
 	<key>name</key>
-	<string>Currency Converter</string>
+	<string>Quick Currency</string>
 	<key>objects</key>
 	<array>
 		<dict>
@@ -620,7 +620,15 @@
 		</dict>
 	</array>
 	<key>readme</key>
-	<string>Type 1000CNY for your favourite targets, or 1000usd to cny for a single conversion. Type a partial target to filter. Press Return to copy the ungrouped result. Reference rates come from the European Central Bank via Frankfurter. The date shown is the rate date. Configure the target list to set its order.</string>
+	<string>Type `1000CNY` in Alfred to browse all other currencies. Add `to` and start typing a currency code or an English country or region name to filter the results.
+
+• `1cny to s` shows SGD and SEK.
+• `1000usd to china` and `1000usd to cny` both convert to Chinese yuan.
+• `1000CNY to Japan` converts to Japanese yen.
+
+Use the arrow keys to select a result and press Return to copy the number without thousands separators.
+
+Flags identify the target currencies. Rates come from the European Central Bank via Frankfurter. Each result shows the rate date.</string>
 	<key>uidata</key>
 	<dict>
 		<key>217EC3BA-49AE-5438-83D5-4D50D6672E84</key>
@@ -701,32 +709,8 @@
 			<integer>560</integer>
 		</dict>
 	</dict>
-	<key>userconfigurationconfig</key>
-	<array>
-		<dict>
-			<key>config</key>
-			<dict>
-				<key>default</key>
-				<string>CNY USD HKD JPY EUR GBP SGD</string>
-				<key>placeholder</key>
-				<string>CNY USD HKD JPY EUR GBP SGD</string>
-				<key>required</key>
-				<false/>
-				<key>trim</key>
-				<true/>
-			</dict>
-			<key>description</key>
-			<string>Space- or comma-separated currency codes in display order.</string>
-			<key>label</key>
-			<string>Target currencies</string>
-			<key>type</key>
-			<string>textfield</string>
-			<key>variable</key>
-			<string>targets</string>
-		</dict>
-	</array>
 	<key>version</key>
-	<string>0.1.2</string>
+	<string>0.1.3</string>
 	<key>webaddress</key>
 	<string>https://github.com/alanhe421/alfred-workflows</string>
 </dict>
