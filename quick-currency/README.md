@@ -22,7 +22,7 @@ After `to`, type a currency code or an English country or region name. For examp
 
 ## Upgrading from the trial
 
-If you installed version 0.1.0, disable or remove **Currency Converter by Alan He** in Alfred Preferences → Workflows before importing Quick Currency. Version 0.1.0 used a different bundle ID, so both copies could respond to the same input. Versions 0.1.1 and 0.1.2 already use the current bundle ID. The new list includes every supported target and ignores previous custom ordering.
+Quick Currency 0.1.5 uses the bundle ID `cn.alanhe.quickcurrency`. Alfred treats earlier trials as separate workflows. Before importing, disable the previous trial by **Alan He** in Alfred Preferences → Workflows to avoid duplicate results. Versions 0.1.0–0.1.2 were named **Currency Converter** and versions 0.1.3–0.1.4 were named **Quick Currency**. Leave other authors’ workflows unchanged.
 
 ## Rates and privacy
 

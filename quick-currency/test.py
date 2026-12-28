@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory() as folder:
     config = plistlib.loads((work / 'info.plist').read_bytes())
     assert config['name'] == 'Quick Currency'
     assert not config.get('userconfigurationconfig')
-    assert config['bundleid'] == 'cn.alanhe.currencyconverter'
+    assert config['bundleid'] == 'cn.alanhe.quickcurrency'
     entries = {o['config']['keyword']: o for o in config['objects'] if 'keyword' in o['config']}
     clip, = [o for o in config['objects'] if o['type'].endswith('clipboard')]
     assert clip['config']['autopaste'] is False and clip['config']['clipboardtext'] == '{query}'

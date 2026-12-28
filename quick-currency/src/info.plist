@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>bundleid</key>
-	<string>cn.alanhe.currencyconverter</string>
+	<string>cn.alanhe.quickcurrency</string>
 	<key>category</key>
 	<string>Tools</string>
 	<key>connections</key>
@@ -710,7 +710,7 @@ Flags identify the target currencies. Rates come from the European Central Bank 
 		</dict>
 	</dict>
 	<key>version</key>
-	<string>0.1.4</string>
+	<string>0.1.5</string>
 	<key>webaddress</key>
 	<string>https://github.com/alanhe421/alfred-workflows</string>
 </dict>
