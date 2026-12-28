@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as folder:
     for digit in entries:
         raw = digit + '01.25'
         item, = run(raw + 'eur to cny')
-        assert Decimal(item['arg']) == Decimal(raw)*7
+        assert item['arg'] == f'{Decimal(raw) * 7:.2f} CNY'
     for source in ('usd', 'CNY'):
         base = '1000' + source
         for suffix in (' to', ' to ', '   TO   ', 'to'):
@@ -77,7 +77,8 @@ with tempfile.TemporaryDirectory() as folder:
         assert [item['title'].split()[-1] for item in listing] == targets
         for item, target in zip(listing, targets):
             assert item['icon']['path'] == 'flags/' + target + '.png'
-            assert item['valid'] and Decimal(item['arg']).is_finite()
+            assert item['valid']
+            assert item['arg'] == item['title'].split(' = ')[1].replace(',', '')
     assert [i['icon']['path'] for i in run('1cny to s')] == ['flags/SGD.png', 'flags/SEK.png']
     for source, target, raw, decimals in [('CNY','JPY','1000',0), ('USD','CNY','1000',2),
                                          ('GBP','EUR','0.004',2), ('HKD','GBP','1,234.56',2),
@@ -85,7 +86,8 @@ with tempfile.TemporaryDirectory() as folder:
                                          ('EUR','CHF','1.005',2), ('JPY','USD','1000',2)]:
         item, = run(raw + ' ' + source.lower() + ' TO ' + target.lower())
         expected = Decimal(raw.replace(',','')) * Decimal(str(quotes[target])) / Decimal(str(quotes[source]))
-        assert item['arg'] == format(expected.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP), 'f')
+        rounded = expected.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
+        assert item['arg'] == f'{rounded:f} {target}'
     assert [i['title'].split()[-1] for i in run('1000CNY to J')] == ['JPY']
     assert [i['icon']['path'] for i in run('1000usd to ch')] == ['flags/CHF.png', 'flags/CNY.png']
     assert run('1000usd to chi') == run('1000usd to CNY')
@@ -101,7 +103,9 @@ with tempfile.TemporaryDirectory() as folder:
     for place, code in [('Germany','EUR'), ('France','EUR'), ('hong  kong','HKD'), ('United Kingdom','GBP'),
                         ('South Ko','KRW'), ('sing','SGD'), ('swe','SEK'), ('Türkiye','TRY')]:
         assert run('1usd to ' + place) == run('1usd to ' + code), place
-    assert run('1USD to USD')[0]['arg'] == '1.00'
+    assert run('1USD to USD')[0]['arg'] == '1.00 USD'
+    assert run('1000usd to china')[0]['arg'] == '5833.33 CNY'
+    assert run('1000CNY to Japan')[0]['arg'] == '22857 JPY'
 
     # Force curl to fail locally via a closed proxy. Never touch system networking.
     os.environ.update(https_proxy='http://127.0.0.1:1', HTTPS_PROXY='http://127.0.0.1:1', no_proxy='', NO_PROXY='')
@@ -109,6 +113,7 @@ with tempfile.TemporaryDirectory() as folder:
     os.utime(rates, (old, old))
     with ThreadPoolExecutor(4) as pool:
         assert all(items[0]['subtitle'].endswith(' · Cached · Refresh failed') for items in pool.map(run, ['10EUR to CHF']*4))
+    assert run('10EUR to CHF')[0]['arg'] == '10.00 CHF'
     for bad in ['{}', 'invalid', '[]', json.dumps(rows[:-1]), json.dumps(rows + rows[:1]),
                 json.dumps([dict(row, rate=-1) for row in rows]),
                 json.dumps([dict(row, date='2099-01-01') for row in rows])]:

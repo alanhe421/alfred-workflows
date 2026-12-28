@@ -12,7 +12,7 @@ Double-click **Quick Currency.alfredworkflow** and choose **Import**. Requires A
 | `1000usd to china` or `1000usd to cny` | Convert to yuan with two decimal places |
 | `1,234.56 GBP to CHF` | Convert a grouped amount with decimals |
 
-Use the arrow keys to select a result and press **Return** to copy the number without thousands separators. Each flag represents the target currency. CNY, USD, HKD, JPY, EUR, GBP and SGD appear first, followed by the other codes in alphabetical order. The list skips the source currency.
+Use the arrow keys to select a result and press **Return** to copy the converted amount and target currency code, such as `1234.50 CNY` or `2500 JPY`. The copied amount omits thousands separators. Each flag represents the target currency. CNY, USD, HKD, JPY, EUR, GBP and SGD appear first, followed by the other codes in alphabetical order. The list skips the source currency.
 
 After `to`, type a currency code or an English country or region name. For example, `chi` finds China, `hong k` finds Hong Kong and `united` shows the US and UK. One letter prioritises currency codes. From two letters onwards, matching place names also appear. A complete code or recognised name selects that currency. Matching ignores case.
 

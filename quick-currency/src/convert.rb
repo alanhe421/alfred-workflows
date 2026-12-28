@@ -145,7 +145,7 @@ module Currency
       unit = fixed(rate, 10).sub(/0+\z/, '').sub(/\.\z/, '')
       { title: "#{grouped(amount)} #{source} = #{grouped(result)} #{target}",
         subtitle: ["1 #{source} = #{unit} #{target}", date, 'Frankfurter / ECB', status].compact.join(' · '),
-        icon: { path: "flags/#{target}.png" }, arg: result, valid: true }
+        icon: { path: "flags/#{target}.png" }, arg: "#{result} #{target}", valid: true }
     end
   end
 end
