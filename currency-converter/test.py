@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as folder:
         return json.loads(proc.stdout)['items']
 
     for text in ['1000', '1000+20', '2026-12-28', '3 movies', '1,23USD', '1e3USD', '1.', '12. CNY',
-                 '1000ABC', '1000US', '100USD to', '100USD to ZZ', '0USD to CNY;open', '10 USD to CHFX']:
+                 '1000ABC', '1000US', '100USD to ZZ', '0USD to CNY;open', '10 USD to CHFX']:
         assert run(text) == [], text
     assert not cache.exists()
     cache.mkdir()
@@ -55,6 +55,12 @@ with tempfile.TemporaryDirectory() as folder:
         raw = digit + '01.25'
         item, = run(raw + 'eur to cny')
         assert Decimal(item['arg']) == Decimal(raw)*7
+    for source in ('usd', 'CNY'):
+        base = '1000' + source
+        for suffix in (' to', ' to ', '   TO   ', 'to'):
+            assert run(base + suffix) == run(base)
+        assert run(base + ' to J') == run(base + ' to JPY')
+        assert run(base + ' to ') == run(base)
     listing = run('1000CNY')
     assert [i['title'].split()[-1] for i in listing] == 'USD HKD JPY EUR GBP SGD'.split()
     assert [i['title'].split()[-1] for i in run('1000 usd', 'JPY,XXX,GBP,JPY HKD')] == ['JPY','GBP','HKD']

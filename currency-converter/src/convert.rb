@@ -21,7 +21,6 @@ module Currency
     integer, fraction, source, prefix = match.captures
     source = source.upcase
     return unless CODES.include?(source)
-    return if prefix == ''
     order = favorites.upcase.split(/[\s,]+/).uniq & CODES
     order = DEFAULTS if order.empty?
     targets = if prefix && !prefix.empty?
