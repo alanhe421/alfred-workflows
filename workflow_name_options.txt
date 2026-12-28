@@ -41,6 +41,7 @@
 - Process
 - ProgressBar
 - QR Reader
+- Quick Currency
 - Generate Image
 - Alfred Remote
 - RGB-Hex converter

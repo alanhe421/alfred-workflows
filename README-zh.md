@@ -33,7 +33,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 ## Workflow集
 
-<!--workflow-start-->共6️⃣0️⃣个
+<!--workflow-start-->共6️⃣1️⃣个
 
 ### 1. [2FA-Read Code](https://github.com/alanhg/alfred-workflows/tree/master/2fa-read-code)
 > Read authentication code in your recent messages or current clipboard
@@ -372,7 +372,15 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 [![](https://img.shields.io/badge/Install%20In%20Alfred-8A2BE2?style=for-the-badge)](https://alfred.app/workflows/alanhe/qr-reader/install/)
 
 
-### 44. [Generate Image](https://github.com/alanhg/alfred-workflows/tree/master/ray-so)
+### 44. [Quick Currency](https://github.com/alanhg/alfred-workflows/tree/master/quick-currency)
+> Convert currencies by typing an amount and a currency code.
+
+[![](https://img.shields.io/badge/version-v0.1.5-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.1.5-green?style=for-the-badge)
+[![](https://img.shields.io/badge/download-click-blue?style=for-the-badge)](https://github.com/alanhe421/alfred-workflows/raw/master/quick-currency/Quick%20Currency.alfredworkflow)
+
+
+
+### 45. [Generate Image](https://github.com/alanhg/alfred-workflows/tree/master/ray-so)
 > Create beautiful images of your code using ray.so
 
 [![](https://img.shields.io/badge/version-v0.4-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.4-green?style=for-the-badge)
@@ -380,7 +388,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 45. [Alfred Remote](https://github.com/alanhg/alfred-workflows/tree/master/remote)
+### 46. [Alfred Remote](https://github.com/alanhg/alfred-workflows/tree/master/remote)
 > remote enhancer
 
 [![](https://img.shields.io/badge/version-v0.2-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.2-green?style=for-the-badge)
@@ -388,7 +396,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 46. [RGB-Hex converter](https://github.com/alanhg/alfred-workflows/tree/master/rgb-hex-converter)
+### 47. [RGB-Hex converter](https://github.com/alanhg/alfred-workflows/tree/master/rgb-hex-converter)
 > convert color format
 
 [![](https://img.shields.io/badge/version-v1.0-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.0-green?style=for-the-badge)
@@ -396,7 +404,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 47. [Screen Studio](https://github.com/alanhg/alfred-workflows/tree/master/screen-studio)
+### 48. [Screen Studio](https://github.com/alanhg/alfred-workflows/tree/master/screen-studio)
 > Allows controlling the Screen Studio app easily
 
 [![](https://img.shields.io/badge/version-v0.4-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.4-green?style=for-the-badge)
@@ -404,7 +412,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 48. [SQL Formatter](https://github.com/alanhg/alfred-workflows/tree/master/sql-formatter)
+### 49. [SQL Formatter](https://github.com/alanhg/alfred-workflows/tree/master/sql-formatter)
 > pretty-printing SQL queries
 
 [![](https://img.shields.io/badge/version-v0.1-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.1-green?style=for-the-badge)
@@ -412,14 +420,14 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 49. [SSH Utils](https://github.com/alanhg/alfred-workflows/tree/master/ssh-utils)
+### 50. [SSH Utils](https://github.com/alanhg/alfred-workflows/tree/master/ssh-utils)
 
 [![](https://img.shields.io/badge/version-v0.2-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.2-green?style=for-the-badge)
 [![](https://img.shields.io/badge/download-click-blue?style=for-the-badge)](https://github.com/alanhe421/alfred-workflows/raw/master/ssh-utils/SSH%20Utils.alfredworkflow)
 
 
 
-### 50. [String Manipulation](https://github.com/alanhg/alfred-workflows/tree/master/string-manipulation)
+### 51. [String Manipulation](https://github.com/alanhg/alfred-workflows/tree/master/string-manipulation)
 > Case switching
 
 [![](https://img.shields.io/badge/version-v0.9-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.9-green?style=for-the-badge)
@@ -427,7 +435,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 51. [Surge](https://github.com/alanhg/alfred-workflows/tree/master/surge)
+### 52. [Surge](https://github.com/alanhg/alfred-workflows/tree/master/surge)
 > Quick to Surge
 
 [![](https://img.shields.io/badge/version-v1.27-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.27-green?style=for-the-badge)
@@ -435,7 +443,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 52. [Switch Audio](https://github.com/alanhg/alfred-workflows/tree/master/switch-audio)
+### 53. [Switch Audio](https://github.com/alanhg/alfred-workflows/tree/master/switch-audio)
 > Quickly switch sound output or input
 
 [![](https://img.shields.io/badge/version-v2.3-green?style=for-the-badge)](https://img.shields.io/badge/version-v2.3-green?style=for-the-badge)
@@ -443,7 +451,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 53. [System Settings](https://github.com/alanhg/alfred-workflows/tree/master/system-settings)
+### 54. [System Settings](https://github.com/alanhg/alfred-workflows/tree/master/system-settings)
 > Open macOS System Settings Panes
 
 [![](https://img.shields.io/badge/version-v1.0-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.0-green?style=for-the-badge)
@@ -451,21 +459,21 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 54. [Translate](https://github.com/alanhg/alfred-workflows/tree/master/translate)
+### 55. [Translate](https://github.com/alanhg/alfred-workflows/tree/master/translate)
 
 [![](https://img.shields.io/badge/version-v1.0-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.0-green?style=for-the-badge)
 [![](https://img.shields.io/badge/download-click-blue?style=for-the-badge)](https://github.com/alanhe421/alfred-workflows/raw/master/translate/Translate.alfredworkflow)
 
 
 
-### 55. [Type Search](https://github.com/alanhg/alfred-workflows/tree/master/type-search)
+### 56. [Type Search](https://github.com/alanhg/alfred-workflows/tree/master/type-search)
 
 [![](https://img.shields.io/badge/version-v0.2-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.2-green?style=for-the-badge)
 [![](https://img.shields.io/badge/download-click-blue?style=for-the-badge)](https://github.com/alanhe421/alfred-workflows/raw/master/type-search/Type%20Search.alfredworkflow)
 
 
 
-### 56. [UAParser](https://github.com/alanhg/alfred-workflows/tree/master/ua-parser)
+### 57. [UAParser](https://github.com/alanhg/alfred-workflows/tree/master/ua-parser)
 > User Agent Parser
 
 [![](https://img.shields.io/badge/version-v0.1-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.1-green?style=for-the-badge)
@@ -473,7 +481,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 57. [VSCode - Open Project](https://github.com/alanhg/alfred-workflows/tree/master/vscode-open-project)
+### 58. [VSCode - Open Project](https://github.com/alanhg/alfred-workflows/tree/master/vscode-open-project)
 > easily open your projects
 
 [![](https://img.shields.io/badge/version-v1.4-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.4-green?style=for-the-badge)
@@ -481,14 +489,14 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 58. [WakaTime](https://github.com/alanhg/alfred-workflows/tree/master/wakatime)
+### 59. [WakaTime](https://github.com/alanhg/alfred-workflows/tree/master/wakatime)
 
 [![](https://img.shields.io/badge/version-v0.3-green?style=for-the-badge)](https://img.shields.io/badge/version-v0.3-green?style=for-the-badge)
 [![](https://img.shields.io/badge/download-click-blue?style=for-the-badge)](https://github.com/alanhe421/alfred-workflows/raw/master/wakatime/wakatime.alfredworkflow)
 
 
 
-### 59. [Whistle](https://github.com/alanhg/alfred-workflows/tree/master/whistle)
+### 60. [Whistle](https://github.com/alanhg/alfred-workflows/tree/master/whistle)
 > select rules
 
 [![](https://img.shields.io/badge/version-v2.17-green?style=for-the-badge)](https://img.shields.io/badge/version-v2.17-green?style=for-the-badge)
@@ -496,7 +504,7 @@ P.S.: 使用这些Workflow的前提是已购买[Powerpack](https://www.alfredapp
 
 
 
-### 60. [印象笔记](https://github.com/alanhg/alfred-workflows/tree/master/印象笔记)
+### 61. [印象笔记](https://github.com/alanhg/alfred-workflows/tree/master/印象笔记)
 > Use Evernote with Alfred
 
 [![](https://img.shields.io/badge/version-v1.0.2-green?style=for-the-badge)](https://img.shields.io/badge/version-v1.0.2-green?style=for-the-badge)
