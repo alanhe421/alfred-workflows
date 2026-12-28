@@ -25,6 +25,7 @@ with tempfile.TemporaryDirectory() as folder:
         assert sorted(archive.namelist()) == ['convert.rb', 'icon.png', 'info.plist', 'lookup.sh']
         archive.extractall(work)
     config = plistlib.loads((work / 'info.plist').read_bytes())
+    assert config['bundleid'] == 'cn.alanhe.currencyconverter'
     entries = {o['config']['keyword']: o for o in config['objects'] if 'keyword' in o['config']}
     clip, = [o for o in config['objects'] if o['type'].endswith('clipboard')]
     assert clip['config']['autopaste'] is False and clip['config']['clipboardtext'] == '{query}'

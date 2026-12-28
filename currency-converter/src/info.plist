@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>bundleid</key>
-	<string>com.alanhe.currency-converter</string>
+	<string>cn.alanhe.currencyconverter</string>
 	<key>category</key>
 	<string>Tools</string>
 	<key>connections</key>
@@ -726,7 +726,7 @@
 		</dict>
 	</array>
 	<key>version</key>
-	<string>0.1.0</string>
+	<string>0.1.1</string>
 	<key>webaddress</key>
 	<string>https://github.com/alanhe421/alfred-workflows</string>
 </dict>

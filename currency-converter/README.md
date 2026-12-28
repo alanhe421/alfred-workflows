@@ -1,6 +1,8 @@
 # Currency Converter
 
-Type an amount and a currency code in Alfred’s ordinary search bar. With Alfred 5 or 6 Powerpack on macOS, double-click **Currency Converter.alfredworkflow** and choose **Import**. The workflow uses the system Ruby and curl. Version 0.1.0 was script-tested on macOS 26.6.2 with Alfred 6.0.6 installed.
+Type an amount and a currency code in Alfred’s ordinary search bar. With Alfred 5 or 6 Powerpack on macOS, double-click **Currency Converter.alfredworkflow** and choose **Import**. The workflow uses the system Ruby and curl. Version 0.1.1 was script-tested on macOS 26.6.2 with Alfred 6.0.6 installed.
+
+If you installed trial 0.1.0, disable or remove its Currency Converter entry in Alfred Preferences → Workflows before importing 0.1.1. The bundle ID changed, so both copies could otherwise respond to the same input. Reapply any custom target order in the new copy.
 
 | Type in Alfred | Result |
 | --- | --- |
